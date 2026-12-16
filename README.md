@@ -130,10 +130,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # A GitHub runner has no AWS credentials of its own. This assumes the audit
+      # role through OIDC, so no access keys are stored in the repository.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.CLOUDSHIELD_ROLE_ARN }}
+          aws-region: us-east-1
+
       - name: Run CloudShield
-        env:
-          AWS_REGION: us-east-1
-          AWS_ROLE_ARN: ${{ secrets.CLOUDSHIELD_ROLE_ARN }}
         run: python main.py --regions all --fail-on high
 
       - name: Upload report

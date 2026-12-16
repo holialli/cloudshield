@@ -2,11 +2,6 @@
 *.md
 !README.md
 
-# Tests and dev tooling
-tests/
-pytest.ini
-conftest.py
-
 # Python
 __pycache__/
 *.py[cod]
